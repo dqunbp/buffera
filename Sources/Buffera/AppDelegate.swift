@@ -669,11 +669,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private func recordUse(id: Int64) {
         // A capture queued before this restore remains in history, but cannot reclaim selection.
         captureSelectionToken += 1
+        let usedAt = Date()
         let shouldDefer = HistoryPromotionPreferences.shouldDefer(isOnFirstScreen: panel.isOnFirstHistoryScreen(id: id))
         // Queue usage before closing so pruning and the next query see the successful copy.
         work.async {
             do {
-                try self.store.markUsed(id: id, promote: !shouldDefer)
+                try self.store.markUsed(id: id, date: usedAt, promote: !shouldDefer)
                 self.usePromotion.recordUse(id: id, deferred: shouldDefer)
             }
             catch { DispatchQueue.main.async { self.showError(error) } }

@@ -406,18 +406,18 @@ public final class HistoryStore {
 
     /// Record successful use for pruning, optionally reflecting it immediately in the display order.
     public func markUsed(id: Int64, date: Date = Date(), promote: Bool = true) throws {
-        try updateUsage(id: id, date: date,
-                        columns: promote ? "retention_date=?1,sort_date=?1" : "retention_date=?1")
+        let columns = promote ? "retention_date=?2,sort_date=?2" : "retention_date=?2"
+        try updateUsage(columns: columns, values: [.integer(id), .number(date.timeIntervalSince1970)])
     }
 
-    public func promoteUsedClip(id: Int64, date: Date = Date()) throws {
-        try updateUsage(id: id, date: date, columns: "sort_date=?1")
+    public func promoteUsedClip(id: Int64) throws {
+        try updateUsage(columns: "sort_date=retention_date", values: [.integer(id)])
     }
 
-    private func updateUsage(id: Int64, date: Date, columns: String) throws {
-        let statement = try prepare("UPDATE clips SET \(columns) WHERE id=?2 RETURNING id")
+    private func updateUsage(columns: String, values: [Value]) throws {
+        let statement = try prepare("UPDATE clips SET \(columns) WHERE id=?1 RETURNING id")
         defer { sqlite3_finalize(statement) }
-        try bind([.number(date.timeIntervalSince1970), .integer(id)], to: statement)
+        try bind(values, to: statement)
         let status = sqlite3_step(statement)
         if status == SQLITE_DONE { throw HistoryError.missing }
         guard status == SQLITE_ROW else { throw failure() }
