@@ -1168,8 +1168,8 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         copyOptionsID = clip.id; copyOptions = nil
         card.setCopyTransformOperations(nil)
         requestCopyTransformOperations(clip.id) { [weak self, weak card] result in
-            guard let self, self.copyOptionsToken == token, self.copyOptionsID == clip.id,
-                  self.window.isVisible else { return }
+            // A prepared card can finish loading its menu before history reopens.
+            guard let self, self.copyOptionsToken == token, self.copyOptionsID == clip.id else { return }
             let operations = (try? result.get()) ?? []
             self.copyOptions = operations
             card?.setCopyTransformOperations(operations)
