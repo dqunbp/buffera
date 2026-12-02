@@ -260,7 +260,10 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
     /// Returns whether the previous navigation state expired while closed.
     @discardableResult
     func open(fromShortcut: Bool = false) -> Bool {
-        if let nearbyIntroduction { nearbyIntroduction.show(); return false }
+        if let nearbyIntroduction {
+            logger.notice("History opening redirected: reason=nearbyIntroduction")
+            nearbyIntroduction.show(); return false
+        }
         cancelCopyTransform(refreshHistory: false)
         cancelShortcutGesture()
         let wasClosed = !window.isVisible || isClosing
@@ -324,11 +327,24 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
     }
 
     func shortcutPressed(_ delta: Int, isRepeat: Bool = false, fromGlobalShortcut: Bool = false) {
-        guard !isRepeat, isAvailableForShortcut, !confirming, !commitWhenLoaded,
-              !filters.isPresenting, !cardMenuTracking, window.attachedSheet == nil else { return }
+        logger.notice("Panel shortcut: delta=\(delta), global=\(fromGlobalShortcut), repeat=\(isRepeat), visible=\(self.window.isVisible), key=\(self.window.isKeyWindow), pending=\(self.presentationPending), closing=\(self.isClosing), gesture=\(self.shortcutGesture.isActive)")
+        let ignoredReason: String?
+        if isRepeat { ignoredReason = "repeat" }
+        else if !isAvailableForShortcut { ignoredReason = "panelUnavailable" }
+        else if confirming { ignoredReason = "confirming" }
+        else if commitWhenLoaded { ignoredReason = "commitWhenLoaded" }
+        else if filters.isPresenting { ignoredReason = "filters" }
+        else if cardMenuTracking { ignoredReason = "cardMenu" }
+        else if window.attachedSheet != nil { ignoredReason = "sheet" }
+        else { ignoredReason = nil }
+        if let ignoredReason {
+            logger.notice("Panel shortcut ignored: reason=\(ignoredReason, privacy: .public)")
+            return
+        }
         // A visible panel may never have received focus after app activation.
         // Recover focus before interpreting another global press as navigation.
         if !presentationPending, !window.isKeyWindow, fromGlobalShortcut || (isPinned && !shortcutGesture.isActive) {
+            logger.notice("Panel shortcut: action=restoreFocus")
             cancelShortcutGesture()
             rememberPreviousApp()
             presentationToken += 1
@@ -338,7 +354,9 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         // Only the hold that opened this presentation can enable quick selection.
         // Once released, later shortcuts navigate the persistent window.
         if shortcutGesture.isActive { recordShortcutPress() }
+        logger.notice("Panel shortcut: action=navigate, queued=\(self.awaitingSearchResult || self.rows.isEmpty), selected=\(self.cards.selectedIndex), count=\(self.rows.count)")
         move(delta)
+        logger.notice("Panel shortcut navigation: selected=\(self.cards.selectedIndex), pendingDelta=\(self.pendingMoveDelta)")
     }
 
     private func recordShortcutPress() {
@@ -360,6 +378,7 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         let wasActive = shortcutGesture.isActive
         let shouldConfirm = shortcutGesture.modifiersChanged(flags)
         if wasActive && !shortcutGesture.isActive {
+            logger.notice("Shortcut gesture released: confirm=\(shouldConfirm), available=\(self.isAvailableForShortcut)")
             shortcutModifiersTimer?.invalidate(); shortcutModifiersTimer = nil
             onShortcutGestureEnd?()
         }
@@ -370,7 +389,10 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         let wasActive = shortcutGesture.isActive
         shortcutGesture.cancel()
         shortcutModifiersTimer?.invalidate(); shortcutModifiersTimer = nil
-        if wasActive { onShortcutGestureEnd?() }
+        if wasActive {
+            logger.notice("Shortcut gesture cancelled")
+            onShortcutGestureEnd?()
+        }
     }
 
     func move(_ delta: Int) {
@@ -976,7 +998,12 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
             else if !isPinned { close() }
             return nil
         }
-        if confirming || commitWhenLoaded { return nil }
+        if confirming || commitWhenLoaded {
+            if shortcuts.direction(keyCode: event.keyCode, modifiers: flags) != nil {
+                logger.notice("Local shortcut ignored: confirming=\(self.confirming), commitWhenLoaded=\(self.commitWhenLoaded)")
+            }
+            return nil
+        }
         // Match the configured pair before ordinary local commands. Extra
         // modifiers must never turn a different command into navigation.
         if let delta = shortcuts.direction(keyCode: event.keyCode, modifiers: flags) {
@@ -1168,8 +1195,8 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         copyOptionsID = clip.id; copyOptions = nil
         card.setCopyTransformOperations(nil)
         requestCopyTransformOperations(clip.id) { [weak self, weak card] result in
-            guard let self, self.copyOptionsToken == token, self.copyOptionsID == clip.id,
-                  self.window.isVisible else { return }
+            // A prepared card can finish loading its menu before history reopens.
+            guard let self, self.copyOptionsToken == token, self.copyOptionsID == clip.id else { return }
             let operations = (try? result.get()) ?? []
             self.copyOptions = operations
             card?.setCopyTransformOperations(operations)

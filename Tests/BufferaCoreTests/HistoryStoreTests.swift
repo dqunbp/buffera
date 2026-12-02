@@ -199,9 +199,22 @@ final class HistoryStoreTests {
         try checkEqual(try store.count(), 10)
         try checkEqual(try store.payload(id: reused), payload("clip 5"))
         try checkEqual(try store.search(SearchFilter()).last?.id, reused)
-        try store.promoteUsedClip(id: reused, date: Date(timeIntervalSince1970: 17))
-        try checkEqual(try store.search(SearchFilter()).first?.id, reused)
+        try store.promoteUsedClip(id: reused)
+        let ordered = try store.search(SearchFilter()).map(\.id)
+        try checkEqual(ordered.firstIndex(of: reused), 5)
         try checkEqual(try store.summary(id: reused).date, Date(timeIntervalSince1970: 5))
+    }
+
+    func testRemoteHashStaysFirstAfterDeferredPromotion() throws {
+        let reused = try insert("previously used clip", time: 1)
+        let other = try insert("other clip", time: 2)
+        try store.markUsed(id: reused, date: Date(timeIntervalSince1970: 3), promote: false)
+        let hash = "0x" + String(repeating: "ab", count: 32)
+        let remote = try store.insert(payload: payload(hash), kind: .text, title: hash, text: hash,
+                                      source: "Phone", isRemote: true, date: Date(timeIntervalSince1970: 3603))
+        try checkEqual(try store.search(SearchFilter()).map(\.id), [remote, other, reused])
+        try store.promoteUsedClip(id: reused)
+        try checkEqual(try store.search(SearchFilter()).map(\.id), [remote, reused, other])
     }
 
     func testVersionTenBackfillsRetentionFromUsageOrder() throws {

@@ -1612,6 +1612,20 @@ func copyTransformChecks() {
     check(closeCancellations == 1 && closeCount == 1 && !closingWrite.panel.isConfirmingCopyTransform,
           "closing history cancels a pending write and ignores its late successful completion")
 
+    let prepared = PanelHarness(rows: rows)
+    defer { prepared.panel.close(restoreFocus: false); prepared.finish() }
+    prepared.panel.close(restoreFocus: false)
+    var preparedAvailability: [(Result<[CopyTransformOperation], Error>) -> Void] = []
+    prepared.panel.requestCopyTransformOperations = { _, complete in preparedAvailability.append(complete) }
+    prepared.panel.receive(rows, total: rows.count, offset: 0)
+    check(!prepared.panel.window.isVisible && preparedAvailability.count == 1,
+          "hidden card preparation requests copy options for the selected text")
+    preparedAvailability[0](.success(offered))
+    prepared.panel.open(fromShortcut: true)
+    check(menu(prepared).items.compactMap { $0.representedObject as? CopyTransformOperation } == offered
+          && preparedAvailability.count == 1,
+          "text file options checked while hidden are ready on reopening")
+
     let unsupported = ClipSummary(id: 2, date: Date(), kind: .file, title: "Fixture file", text: "",
                                   source: "Panel Fixture App", byteCount: 0)
     let changingSelection = PanelHarness(rows: [fixture(1), unsupported])

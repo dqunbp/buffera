@@ -217,7 +217,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
         hotKeys.onPress = { [weak self] delta, isRepeat in
             guard let self else { return }
             if self.panel.isAvailableForShortcut { self.panel.shortcutPressed(delta, isRepeat: isRepeat, fromGlobalShortcut: true) }
-            else if delta > 0, !isRepeat { self.open(fromShortcut: true) }
+            else if delta > 0, !isRepeat {
+                self.logger.notice("Shortcut route: action=open")
+                self.open(fromShortcut: true)
+            } else {
+                self.logger.notice("Shortcut ignored: reason=panelUnavailable, delta=\(delta), repeat=\(isRepeat)")
+            }
         }
         hotKeys.onPause = { [weak self] in self?.togglePause() }
         hotKeys.onSkipNext = { [weak self] in self?.toggleSkipNext() }
@@ -669,11 +674,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     private func recordUse(id: Int64) {
         // A capture queued before this restore remains in history, but cannot reclaim selection.
         captureSelectionToken += 1
+        let usedAt = Date()
         let shouldDefer = HistoryPromotionPreferences.shouldDefer(isOnFirstScreen: panel.isOnFirstHistoryScreen(id: id))
         // Queue usage before closing so pruning and the next query see the successful copy.
         work.async {
             do {
-                try self.store.markUsed(id: id, promote: !shouldDefer)
+                try self.store.markUsed(id: id, date: usedAt, promote: !shouldDefer)
                 self.usePromotion.recordUse(id: id, deferred: shouldDefer)
             }
             catch { DispatchQueue.main.async { self.showError(error) } }
@@ -738,8 +744,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
     }
 
     private func open(fromShortcut: Bool = false) {
-        if setup?.window?.isVisible == true { setup?.show(); return }
-        guard panel != nil else { if let lastError { showError(lastError, alert: true) }; return }
+        if setup?.window?.isVisible == true {
+            logger.notice("History opening redirected: reason=setup")
+            setup?.show(); return
+        }
+        guard panel != nil else {
+            logger.notice("History opening ignored: reason=panelMissing")
+            if let lastError { showError(lastError, alert: true) }; return
+        }
         confirmationToken += 1
         panel.open(fromShortcut: fromShortcut)
         do { try hotKeys.setPreviousEnabled(true) } catch { panel.failed(error); showError(error) }

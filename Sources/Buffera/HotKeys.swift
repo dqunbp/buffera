@@ -125,13 +125,18 @@ final class HotKeys {
     }
 
     func receive(id: UInt32, released: Bool) {
-        guard let entry = registrations.first(where: { $0.value.id == id }) else { return }
+        guard let entry = registrations.first(where: { $0.value.id == id }) else {
+            logger.notice("Shortcut ignored: reason=unknownID, id=\(id), released=\(released)")
+            return
+        }
         if released {
-            pressedIDs.remove(id)
+            let wasPressed = pressedIDs.remove(id) != nil
+            logger.notice("Shortcut released: id=\(id), wasPressed=\(wasPressed)")
             capturedIDs.remove(id)
             return
         }
         let isRepeat = !pressedIDs.insert(id).inserted
+        logger.notice("Shortcut pressed: id=\(id), repeat=\(isRepeat)")
         // Carbon can deliver an already-registered combination instead of an AppKit key event.
         guard !capturedIDs.contains(id) else { return }
         if !isRepeat, onCapture?(entry.key.key, preferences.base.modifiers) == true {
@@ -139,10 +144,12 @@ final class HotKeys {
             return
         }
         if entry.key.key == preferences.pause?.code {
+            logger.notice("Shortcut recording: action=pause, ignoredRepeat=\(isRepeat)")
             if !isRepeat { onPause?() }
             return
         }
         if entry.key.key == preferences.skipNext?.code {
+            logger.notice("Shortcut recording: action=skipNext, ignoredRepeat=\(isRepeat)")
             if !isRepeat { onSkipNext?() }
             return
         }
@@ -153,7 +160,8 @@ final class HotKeys {
     func resetNavigationPressedKeys() {
         for previous in [false, true] {
             if let registration = registrations[binding(preferences, previous: previous)] {
-                pressedIDs.remove(registration.id)
+                let wasPressed = pressedIDs.remove(registration.id) != nil
+                logger.notice("Shortcut navigation reset: id=\(registration.id), wasPressed=\(wasPressed)")
             }
         }
     }
