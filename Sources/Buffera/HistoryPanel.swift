@@ -22,7 +22,7 @@ final class PickerWindow: NSPanel {
 final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
     private static let frameName = NSWindow.FrameAutosaveName("BufferaHistory")
     let window = PickerWindow(contentRect: NSRect(x: 0, y: 0, width: 580, height: 590),
-                              styleMask: [.titled, .closable, .resizable, .fullSizeContentView], backing: .buffered, defer: false)
+                              styleMask: [.titled, .closable, .resizable, .fullSizeContentView, .nonactivatingPanel], backing: .buffered, defer: false)
     private let logger = Logger(subsystem: "local.buffera.app", category: "panel")
     private let search = NSSearchField()
     private let semanticSearch = NSButton(checkboxWithTitle: L10n.text("Искать также по смыслу"), target: nil, action: nil)
@@ -345,11 +345,12 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         // Recover focus before interpreting another global press as navigation.
         if !presentationPending, !window.isKeyWindow, fromGlobalShortcut || (isPinned && !shortcutGesture.isActive) {
             logger.notice("Panel shortcut: action=restoreFocus")
+            let focusOnly = isPinned || shortcutGesture.isActive
             cancelShortcutGesture()
             rememberPreviousApp()
-            presentationToken += 1
+            outsideInteractionToken += 1
             focusHistoryWindow(token: presentationToken)
-            return
+            if focusOnly { return }
         }
         // Only the hold that opened this presentation can enable quick selection.
         // Once released, later shortcuts navigate the persistent window.

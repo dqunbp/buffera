@@ -963,6 +963,13 @@ func selectionLifecycleChecks() -> [(Bool, String)] {
                     && unfocused.requests.count == requestsBeforeRecovery
                     && unfocused.confirmations.isEmpty,
                     "an unfocused unpinned panel recovers without navigation or quick-copy during the opening hold"))
+    for expected in [2, 3, 4] {
+        unfocused.panel.window.resignKey()
+        unfocused.panel.shortcutPressed(1, fromGlobalShortcut: true)
+        unfocused.panel.window.onFlagsChanged?([])
+        results.append((unfocused.panel.selected?.id == Int64(expected) && unfocused.confirmations.isEmpty,
+                        "a fresh global press moves once even while keyboard focus is delayed"))
+    }
     unfocused.panel.close(restoreFocus: false)
 
     let pinned = harness()
