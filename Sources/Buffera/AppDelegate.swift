@@ -539,7 +539,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuItemValidation {
                     self.imageTextIndexer?.schedule(); self.scheduleEmbeddings()
                     DispatchQueue.main.async {
                         self.historyChat?.historyChanged(id: id)
-                        self.panel.refresh(preservingSelection: true)
+                        self.panel.deleteFinished(id: id)
                     }
                 }
                 catch { DispatchQueue.main.async { self.panel.failed(error) } }
