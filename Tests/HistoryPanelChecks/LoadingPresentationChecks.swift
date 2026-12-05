@@ -11,6 +11,30 @@ func loadingPresentationChecks() {
         return value.cards.collectionView(collection, numberOfItemsInSection: 0)
     }
 
+    for nearby in [false, true] {
+        let clips = (1...5).map(fixture)
+        let deletion = PanelHarness(rows: clips)
+        defer { deletion.panel.close(restoreFocus: false); deletion.finish() }
+        if nearby {
+            deletion.panel.showNearby(id: 3)
+            deletion.panel.receiveNearby(clips, anchorID: 3, token: deletion.nearbyRequests.last!.token)
+        }
+        var remaining = clips
+        for (selected, id, next) in [(3, 3, 4), (5, 5, 4), (4, 1, 4)] {
+            let index = remaining.firstIndex { $0.id == Int64(selected) }!
+            deletion.cards.select(index, scrollIntoView: true)
+            deletion.panel.deleteFinished(id: Int64(id))
+            remaining.removeAll { $0.id == Int64(id) }
+            check(count(deletion) == remaining.count, "deletion keeps remaining cards on screen")
+            if nearby {
+                deletion.panel.receiveNearby(remaining, anchorID: 4, token: deletion.nearbyRequests.last!.token)
+            } else {
+                deletion.panel.receive(remaining, total: remaining.count, offset: 0)
+            }
+            check(deletion.panel.selected?.id == Int64(next), "deletion preserves the adjacent or unaffected selection")
+        }
+    }
+
     for target in [0, 2, 9] {
         let many = (1...30).map { id in
             ClipSummary(id: Int64(id), date: fixture(id).date, kind: .text, title: "Fixture \(id)",

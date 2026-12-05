@@ -733,6 +733,31 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         refresh(preservingSelection: true, retainingCards: true)
     }
 
+    func deleteFinished(id: Int64) {
+        dismissPreview()
+        thumbnails.removeObject(forKey: NSNumber(value: id))
+        unfilteredHistoryPrefix.removeAll { $0.id == id }
+        nearbyState?.needsReload = true
+        if let index = rows.firstIndex(where: { $0.id == id }) {
+            removeRow(index)
+            if rows.indices.contains(cards.selectedIndex) {
+                let neighbor = rows[cards.selectedIndex]
+                if pendingSelectionID == id { pendingSelectionID = neighbor.id }
+                if retainedSelectionID == id { retainedSelectionID = neighbor.id }
+            }
+        }
+        if nearbyState?.anchorID == id {
+            guard rows.indices.contains(cards.selectedIndex) else {
+                restoreSearchFromNearby(reloadIfNeeded: true)
+                return
+            }
+            let anchor = rows[cards.selectedIndex]
+            nearbyState?.anchorID = anchor.id
+            nearbyState?.anchorDate = anchor.date
+        }
+        refresh(preservingSelection: true, retainingCards: true)
+    }
+
     func concealFinished(id: Int64) {
         dismissPreview()
         unfilteredHistoryPrefix.removeAll { $0.id == id }
@@ -1265,7 +1290,7 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         if isShowingNearby { nearbyState?.needsReload = true }
         guard let row = rows.firstIndex(where: { $0.id == id }) else { return }
         if !isShowingNearby && scope.selectedSegment == 1 && !isFavorite {
-            removeFavoriteRow(row)
+            removeRow(row)
         } else {
             let clip = rows[row]
             let updated = ClipSummary(id: clip.id, date: clip.date, kind: clip.kind, title: clip.title,
@@ -1278,7 +1303,7 @@ final class HistoryPanel: NSObject, NSSearchFieldDelegate, NSWindowDelegate {
         scrolled()
     }
 
-    private func removeFavoriteRow(_ row: Int) {
+    private func removeRow(_ row: Int) {
         let selectedID = selected?.id
         rows.remove(at: row); total = max(0, total - 1)
         let index = rows.firstIndex(where: { $0.id == selectedID }) ?? min(row, rows.count - 1)
