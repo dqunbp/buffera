@@ -1,3 +1,4 @@
+import { entries } from './journal.mjs';
 import { languages, siteOrigin } from './i18n.mjs';
 
 function guideText(article) {
@@ -21,7 +22,8 @@ function guideText(article) {
   return blocks.join('\n\n');
 }
 
-export function discoveryFiles(pages, docs) {
+export function discoveryFiles(pages, docs, journal) {
+  const posts = journal ? entries(journal.en) : [];
   const urls = pages.filter(({ path }) => languages.includes(path.split('/')[0]))
     .map(({ path }) => siteOrigin + '/' + path.replace(/index\.html$/, ''));
   const introduction = '# Buffera\n\n> A clipboard manager for Apple silicon Macs running macOS 14 or later. History stays on the Mac. Semantic search and chat use optional local models. MCP access is opt-in and read-only.';
@@ -41,9 +43,15 @@ export function discoveryFiles(pages, docs) {
       '', '## Guides', '',
       ...docs.en.articles.map(a => `- [${a.title}](${siteOrigin}/en/docs/${a.id}/): ${a.description}`),
       `- [Complete English guide](${siteOrigin}/llms-full.txt)`,
+      '', '## Journal and practical guides', '',
+      ...posts.map(p => `- [${p.title}](${siteOrigin}/en/${p.route}): ${p.description}`),
       '', '## Optional', '',
+      ...languages.map(lang => `- [${lang} RSS](${siteOrigin}/${lang}/rss.xml)`),
       ...languages.map(lang => `- [${docs[lang].ui.title} (${lang})](${siteOrigin}/${lang}/docs/)`), '',
     ].join('\n'),
-    'llms-full.txt': [introduction, ...docs.en.articles.map(guideText)].join('\n\n') + '\n',
+    'llms-full.txt': [introduction, ...docs.en.articles.map(guideText),
+      ...posts.map(p => [`## ${p.title}`, p.description, `${siteOrigin}/en/${p.route}`,
+        ...p.sections.flatMap(s => [`### ${s.title}`, ...s.paragraphs.flat()])].join('\n\n')),
+    ].join('\n\n') + '\n',
   };
 }

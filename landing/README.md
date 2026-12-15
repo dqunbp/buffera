@@ -69,3 +69,15 @@ npm run preview
 ### Search and AI documentation
 
 `build.mjs` and `scripts/discovery.mjs` generate `robots.txt` and `sitemap.xml` from localized routes. Language selectors remain available through hreflang x-default. `llms.txt` links to guides and `llms-full.txt` includes the English text from the same sources. Preserve the Yandex verification meta tag when editing the home page.
+
+### Журнал и практические руководства
+
+Тексты хранятся в `src/locales/journal/<lang>.json`. Маршруты, ссылки на оригинальные статьи и связь с разделами документации задаёт `scripts/journal.mjs`. При добавлении материала задайте его собственную дату публикации, сохраните одинаковые ключи во всех переводах и проверьте изображения в `src/journal/<lang>/`. Иллюстрации поиска адаптированы по снимку с тестовыми данными. Экран настройки получен из UI-теста приложения. В русской и английской статьях есть дополнительные иллюстрации.
+
+Сборка добавляет страницы в Sitemap, английские тексты в файлы для ИИ и материалы каждого языка в `/<lang>/rss.xml`. Адрес `/rss.xml` отдаёт английскую ленту.
+
+### Journal and practical guides
+
+Edit `src/locales/journal/<lang>.json` for each language. Routes, original sources and links to documentation live in `scripts/journal.mjs`. Give new entries their own publication date, keep keys aligned and check the images in `src/journal/<lang>/`. The nearby search illustrations adapt a screenshot with sample data. Setup images come from the app UI test. Russian and English include additional illustrations.
+
+The build adds pages to the sitemap, English text to the AI files and each translation to `/<lang>/rss.xml`. The root `/rss.xml` serves the English feed.

@@ -1,5 +1,7 @@
 {
   "page": {
+    "blog_nav": "開発日誌",
+    "guides_nav": "使い方ガイド",
     "search_title": "Buffera — ローカルAI検索対応のMac用クリップボード管理アプリ",
     "html_content": "Buffera は Mac のクリップボード履歴アプリ。意味で検索し、賢いアシスタントに質問し、スクリーンショットからテキストをコピー。必要なものを、いつも手元に。",
     "html_content_2": "Buffera — いいバッファ。いい記憶。",

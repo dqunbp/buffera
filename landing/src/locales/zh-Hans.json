@@ -1,5 +1,7 @@
 {
   "page": {
+    "blog_nav": "日志",
+    "guides_nav": "实用指南",
     "search_title": "Buffera — 支持本地 AI 搜索的 Mac 剪贴板管理器",
     "html_content": "Buffera 是 Mac 的剪贴板历史记录工具。按含义搜索、向智能助手提问，还能从截图复制文字。需要的内容，随时在手边。",
     "html_content_2": "Buffera — 好看的剪贴板，好用的记忆。",

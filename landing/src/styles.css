@@ -1513,6 +1513,8 @@ details p {
 
 .footer-links {
   display:flex;
+  flex-wrap:wrap;
+  max-width:100%;
   gap:24px;
   flex-shrink:0;
 }
@@ -2449,4 +2451,14 @@ details p {
   .header .brand>span { font-size:21px; }
   .header .brand { gap:6px; }
   .header .brand svg { width:27px; }
+}
+
+@media(max-width:1060px) {
+  .header nav a[href="#privacy"] { display:none; }
+}
+@media(max-width:900px) {
+  .header nav a[href="#features"] { display:none; }
+}
+@media(max-width:520px) {
+  .header nav a[href="#try"] { display:none; }
 }

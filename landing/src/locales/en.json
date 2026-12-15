@@ -1,5 +1,7 @@
 {
   "page": {
+    "blog_nav": "Journal",
+    "guides_nav": "Guides",
     "search_title": "Buffera — Clipboard Manager for Mac with Local AI Search",
     "html_content": "Buffera is clipboard history for Mac. Search by meaning, ask a smart assistant and copy text from screenshots. Keep what you need close at hand.",
     "html_content_2": "Buffera — nice buffers. Great memory.",

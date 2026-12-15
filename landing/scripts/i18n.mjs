@@ -80,7 +80,7 @@ function redirectToPreferredLanguage(supported, route = '') {
   location.replace(`/${language}/${route}${location.search}${location.hash}`);
 }
 
-export function renderPage(template, locale, lang, assetVersion = 'local', { isRoot = false, route = '', fragments = {} } = {}) {
+export function renderPage(template, locale, lang, assetVersion = 'local', { isRoot = false, route = '', fragments = {}, schema = {} } = {}) {
   if (!languages.includes(lang)) throw new Error(`Unsupported locale: ${lang}`);
   if (isRoot && lang !== 'en') throw new Error('The root page must use the English fallback');
   const values = {
@@ -114,6 +114,7 @@ export function renderPage(template, locale, lang, assetVersion = 'local', { isR
           offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
           sameAs: 'https://github.com/dqunbp/buffera',
         }),
+        ...schema,
       };
       return JSON.stringify(entity).replaceAll('<', '\\u003c');
     }
