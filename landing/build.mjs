@@ -1,3 +1,4 @@
+import { discoveryFiles } from './scripts/discovery.mjs';
 import { mkdir, copyFile, readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { languages, loadLocales, renderPage } from './scripts/i18n.mjs';
@@ -38,4 +39,7 @@ for (const lang of languages) {
   await writeFile(new URL(`og/${lang}.png`, output), card);
 }
 await Promise.all(pages.map(({ path, html }) => writeFile(new URL(path, output), html)));
+for (const [name, content] of Object.entries(discoveryFiles(pages, docs))) {
+  await writeFile(new URL(name, output), content);
+}
 console.log(`Built Buffera landing and documentation: ${pages.length} localized pages, automatic language routes and OG cards`);

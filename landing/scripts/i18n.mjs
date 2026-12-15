@@ -97,6 +97,26 @@ export function renderPage(template, locale, lang, assetVersion = 'local', { isR
     ogImage: `${siteOrigin}/og/${lang}.png`,
   };
   return template.replace(/\{\{([\w.]+)\}\}/g, (_, key) => {
+    if (key === 'structuredData') {
+      const entity = {
+        '@context': 'https://schema.org',
+        '@type': !route ? 'SoftwareApplication' : route === 'docs/' ? 'CollectionPage' : 'TechArticle',
+        name: route ? locale.page.html_content_2 : 'Buffera',
+        description: locale.page.html_content,
+        url: values.canonical,
+        image: values.ogImage,
+        inLanguage: lang,
+        ...(route ? { headline: locale.page.html_content_2 } : {
+          applicationCategory: 'UtilitiesApplication',
+          operatingSystem: 'macOS 14+',
+          processorRequirements: 'Apple silicon',
+          isAccessibleForFree: true,
+          offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+          sameAs: 'https://github.com/dqunbp/buffera',
+        }),
+      };
+      return JSON.stringify(entity).replaceAll('<', '\\u003c');
+    }
     if (key === 'analytics') return renderAnalytics({ isRoot });
     if (key === 'languageAlternates') {
       return languages.map(other => `<link rel="alternate" hreflang="${other}" href="${siteOrigin}/${other}/${route}">`).join('\n  ');

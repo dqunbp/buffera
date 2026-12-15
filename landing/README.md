@@ -61,3 +61,11 @@ npm run preview
 Поиск выполняется в браузере по заголовкам и полному тексту разделов, без сети и внешних библиотек. `/` или `⌘K` / `Ctrl+K` переводит фокус в поиск; Escape очищает его. Результаты ведут к конкретным разделам. Без JavaScript тексты, ссылки и раскрываемая навигация доступны, поиск и копирование скрыты. Копирование JSON происходит только по нажатию кнопки; при отказе браузера сообщается о возможности скопировать вручную.
 
 Источники для проверки инструкций — README, `docs/mcp.md`, `SecretHistorySettings.swift`, `MCPAccess.swift`, `AppearanceSettings.swift`, `HistoryPanel.swift`, `HistoryResetPreferences.swift` и локализация приложения. Вкладка подключения называется `MCP`; кнопка закрепления находится справа от поля поиска. При изменении поведения приложения обновляйте все языковые версии соответствующей статьи. `npm run check` проверяет переводы, метаданные, редиректы, якоря поиска и безопасность подстановок. Сборка создаёт 90 HTML-страниц: 9 лендингов и 81 страницу документации, включая адреса с автоматическим выбором языка.
+
+### Индексация и документация для ИИ
+
+`build.mjs` и `scripts/discovery.mjs` создают `robots.txt` и `sitemap.xml` из локализованных маршрутов. Адреса с автоматическим выбором языка остаются в hreflang x-default. `llms.txt` ссылается на руководства, а `llms-full.txt` содержит английский текст из тех же исходников. Сохраняйте метатег подтверждения Яндекса при изменении главной страницы.
+
+### Search and AI documentation
+
+`build.mjs` and `scripts/discovery.mjs` generate `robots.txt` and `sitemap.xml` from localized routes. Language selectors remain available through hreflang x-default. `llms.txt` links to guides and `llms-full.txt` includes the English text from the same sources. Preserve the Yandex verification meta tag when editing the home page.
