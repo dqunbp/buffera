@@ -2,6 +2,10 @@
   "ui": {
     "blog": "Journal",
     "guides": "Guides",
+    "like": "J’aime cet article",
+    "limitReached": "Limite de mentions « J’aime » atteinte",
+    "retry": "Réessayer",
+    "resetLikes": "Réinitialiser mes mentions J’aime",
     "read": "Lire le récit",
     "more": "À lire aussi",
     "source": "Article original",

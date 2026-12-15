@@ -30,19 +30,23 @@
   <script type="application/ld+json">{{structuredData}}</script>
   <title>{{page.html_content_2}}</title>
   <link rel="icon" href="{{assetPrefix}}favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css?v={{assetVersion}}">
   <link rel="stylesheet" href="/journal.css?v={{assetVersion}}">
   <link rel="alternate" type="application/rss+xml" title="Buffera RSS" href="/{{lang}}/rss.xml">
+  {{reactionScript}}
+  <script type="module" src="/sound.js?v={{assetVersion}}"></script>
 </head>
 <body>
   {{analytics}}
-  <a class="skip" href="#main">{{page.skip_link_text}}</a>
-  <header>
-    <a class="brand" href="{{homeUrl}}" aria-label="Buffera"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 6C1 26 15 34 20 17C25 34 39 26 33 6"/></svg><span>buffera</span></a>
-    <nav>{{journalNav}}<a href="{{docsUrl}}">{{page.docs_nav}}</a><a href="/{{lang}}/rss.xml">RSS</a></nav>
+  <a class="skip-link" href="#main">{{page.skip_link_text}}</a>
+  <header class="header wrap">
+    <a class="brand" href="{{homeUrl}}" aria-label="{{page.brand_aria_label}}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 6C1 26 15 34 20 17C25 34 39 26 33 6"/></svg><span>buffera</span></a>
+    <nav aria-label="{{page.header_aria_label}}">{{journalNav}}<a href="{{docsUrl}}">{{page.docs_nav}}</a><a href="/{{lang}}/rss.xml">RSS</a></nav>
+    <div class="site-controls">{{soundButton}}<a class="button button-small button-outline" href="{{homeUrl}}#install">{{page.button_text}} <span aria-hidden="true">↗</span></a></div>
   </header>
-  <main id="main">{{content}}</main>
-  <footer>
-    <a class="read" href="{{homeUrl}}#install">{{download}}</a>
+  <main id="main" class="wrap">{{content}}</main>
+  <footer class="footer wrap">
+    <a class="button button-small button-dark" href="{{homeUrl}}#install">{{download}}</a>
     <div class="languages">{{languageLinks}}</div>
   </footer>
 </body>

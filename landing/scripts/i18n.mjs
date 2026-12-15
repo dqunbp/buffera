@@ -118,6 +118,14 @@ export function renderPage(template, locale, lang, assetVersion = 'local', { isR
       };
       return JSON.stringify(entity).replaceAll('<', '\\u003c');
     }
+    if (key === 'soundButton') return `<button type="button" class="site-sound" hidden aria-label="${escapeHtml(locale.page.site_sound)}" title="${escapeHtml(locale.page.site_sound)}">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+          stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+          <path d="M3 9H7L12 5V19L7 15H3Z"/>
+          <path class="waves" d="M16 9Q19 12 16 15M19 6Q25 12 19 18"/>
+          <path class="silent" d="M16 10l5 5m0 -5l-5 5"/>
+        </svg>
+      </button>`;
     if (key === 'analytics') return renderAnalytics({ isRoot });
     if (key === 'languageAlternates') {
       return languages.map(other => `<link rel="alternate" hreflang="${other}" href="${siteOrigin}/${other}/${route}">`).join('\n  ');

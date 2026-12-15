@@ -2,6 +2,10 @@
   "ui": {
     "blog": "Journal",
     "guides": "Anleitungen",
+    "like": "Gefällt mir",
+    "limitReached": "Like-Limit erreicht",
+    "retry": "Erneut versuchen",
+    "resetLikes": "Meine Likes zurücksetzen",
     "read": "Artikel lesen",
     "more": "Weiterlesen",
     "source": "Originalartikel",

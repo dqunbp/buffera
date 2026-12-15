@@ -2,6 +2,10 @@
   "ui": {
     "blog": "日志",
     "guides": "实用指南",
+    "like": "点赞",
+    "limitReached": "已达到点赞上限",
+    "retry": "重试",
+    "resetLikes": "重置我的点赞",
     "read": "阅读文章",
     "more": "继续阅读",
     "source": "原文",

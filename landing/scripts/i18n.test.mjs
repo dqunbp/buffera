@@ -39,6 +39,9 @@ function assertAssetsResolve(html, pageUrl) {
 test('explicit language URLs render complete static pages without redirecting', () => {
   for (const lang of languages) {
     const html = renderPage(template, locales[lang], lang);
+    assert.match(html, /<header\b[^>]*>[\s\S]*?<button type="button" class="site-sound"[\s\S]*?<\/header>/);
+    assert.equal(html.match(/class="site-sound"/g).length, 1);
+    assert.ok(html.includes('src="/sound.js?v='));
     const url = `${siteOrigin}/${lang}/`;
     assert.ok(html.includes(`<html lang="${lang}">`));
     assert.ok(html.includes(`<link rel="canonical" href="${url}">`));

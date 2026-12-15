@@ -2,6 +2,10 @@
   "ui": {
     "blog": "Journal",
     "guides": "Guides",
+    "like": "Like this article",
+    "limitReached": "Like limit reached",
+    "retry": "Retry",
+    "resetLikes": "Reset my likes",
     "read": "Read the story",
     "more": "Keep reading",
     "source": "Original article",
