@@ -1,0 +1,159 @@
+{
+  "ui": {
+    "blog": "Journal",
+    "guides": "Anleitungen",
+    "read": "Artikel lesen",
+    "more": "Weiterlesen",
+    "source": "Originalartikel",
+    "author": "Tigran Grigoryan",
+    "about": "Wie ich eine Zwischenablage für den Mac entwickelt habe und was die ersten Nutzer verändert haben.",
+    "help": "Tipps für Text, Dateien und Bildschirmfotos auf dem Mac.",
+    "demo": "Abbildungen mit Beispieldaten",
+    "nearby": "Name des Cafés, Adresse und Speisekarte auf benachbarten Karten",
+    "setup": "Enter fügt direkt in die aktive App ein"
+  },
+  "blog": {
+    "building-buffera": {
+      "title": "Wie ich Buffera für den Mac entwickelte",
+      "description": "Der Name des Cafés fällt dir ein, die Adresse fehlt. Was hast du direkt danach kopiert?",
+      "sections": [
+        {
+          "title": "Fünf Jahre mit Pasta",
+          "paragraphs": [
+            "Rund fünf Jahre nutzte ich die kostenpflichtige App Pasta. Immer wieder störten mich dieselben Kleinigkeiten. Ein Wechsel hätte Geld und Einarbeitung gekostet. Ob die neue App die ersehnte Taste hätte, wusste ich vorher nicht.",
+            "Für ein einziges Werkzeug wollte ich lange keine neue Sprache und die Eigenheiten von macOS lernen. Mit Sprachmodellen wagte ich den Versuch. Ich baute die erste Version mit Codex und nutzte sie sofort. Freunde halfen mir, die Ecken und Kanten zu finden."
+          ]
+        },
+        {
+          "title": "Ein Formular, drei Kopien",
+          "paragraphs": [
+            "Name, Telefonnummer, Adresse. Ich kopiere alle drei Angaben und wechsle erst dann zum Formular. In jedem Feld drücke ich ⌘⌥V und wähle den passenden Eintrag. Das Gespräch kann geschlossen bleiben."
+          ]
+        },
+        {
+          "title": "Neben dem Café",
+          "paragraphs": [
+            "In Pasta fand ich einen vertrauten Namen und musste trotzdem lange blättern. Angenommen, ich kopiere „Café Pause“, dann die Adresse und den Link zur Speisekarte. Die Adresse enthält den Namen nicht.",
+            "In Buffera suche ich nach „Pause“ und klicke auf die Uhr der Karte. Auch die Einträge davor und danach erscheinen, unabhängig vom Suchwort. Da ist meine Adresse. Genau für solche Details wollte ich ein eigenes Werkzeug."
+          ]
+        },
+        {
+          "title": "Wem gehört die Nummer?",
+          "paragraphs": [
+            "Ich markiere die Nummer als Favorit und beschrifte sie mit „Oleg, Reifen“. Nach einem halben Jahr weiß ich noch, wen ich anrufen wollte. Im Formular landet nur die Nummer. Die Beschriftung bleibt auch bei verborgenen Einträgen sichtbar."
+          ]
+        },
+        {
+          "title": "Wenn eine Datei praktischer ist",
+          "paragraphs": [
+            "Lange Texte verschicke ich in Telegram als Datei. Früher musste ich einen Editor öffnen, den Text einfügen, speichern und anhängen. Jetzt wähle ich unter „Anders kopieren“ .txt oder .md und füge die Datei im Chat ein. Dort lassen sich auch Formatierungen entfernen und JSON einrücken.",
+            "Bei Bildern ist es umgekehrt. Verlangt ein Formular einen Upload, öffne ich das kopierte Bild als Datei im Ordner und wähle es dort aus."
+          ]
+        },
+        {
+          "title": "Noch eine Karte holen",
+          "paragraphs": [
+            "Ich komme oft gleich zurück. Nach dem Schließen behält das Fenster Suche und Filter standardmäßig eine Minute lang. Die Frist lässt sich ändern oder ganz streichen. Größe und Anzahl der Einträge begrenze ich getrennt. Bei Dateien bleibt ein Verweis aufs Original."
+          ]
+        },
+        {
+          "title": "Wenn nur die Idee bleibt",
+          "paragraphs": [
+            "Manchmal erinnere ich mich nur an einen ruhigen Ort mit Steckdosen. Die semantische Suche findet ähnliche Einträge. Vom lokalen Assistenten gelange ich über die Antwort zur Quelle. Für eine Adresse auf einem Bildschirmfoto reicht oft die Wortsuche.",
+            "Modelle werden separat geladen. Verlauf, Favoriten und Wortsuche funktionieren ohne sie. Die semantische Indexierung wartet normalerweise auf Netzstrom. Im Akkubetrieb kann ich bereits erfasste Einträge durchsuchen."
+          ]
+        },
+        {
+          "title": "Was auf dem Mac bleibt",
+          "paragraphs": [
+            "Texterkennung, semantische Suche und Assistent laufen lokal. Externe Agenten brauchen eine eigene MCP-Freigabe. Sie ist anfangs aus. Ein Agent kann gelesene Daten an einen Cloud-Dienst senden.",
+            "Der normale Verlauf ist unverschlüsselt. Als vertraulich markierte Passwörter überspringt Buffera standardmäßig. Bei einfachem Text fehlt diese Markierung. Ich kann Einträge manuell verbergen oder markierte Inhalte verschlüsselt speichern. Der Schlüssel für AES-256-GCM liegt im macOS-Schlüsselbund.",
+            "Verborgene Inhalte bleiben aus Suche, OCR, Assistent und MCP ausgeschlossen. Datum, App und Beschriftung sind sichtbar. Buffera ist kostenlos und der Quellcode offen. Jeder kann nachsehen, Änderungen vorschlagen oder Fehler beheben."
+          ]
+        }
+      ]
+    },
+    "buffera-1-5": {
+      "title": "Was sich in Buffera 1.5 geändert hat",
+      "description": "Zwei Wünsche aus CopyQ und Alfred, ein Telegram-Bild und die Reihenfolge meiner Bildschirmfotos.",
+      "sections": [
+        {
+          "title": "Kann ich meine Tastenkürzel behalten?",
+          "paragraphs": [
+            "Die ersten Nutzer hatten ihre Gewohnheiten. @alabotski wollte den Verlauf wie in CopyQ aufrufen. Darum kann man die vertraute Tastenkombination jetzt selbst festlegen.",
+            "@Khadjimurad behielt Alfred wegen des Verlaufs. In Buffera brauchte man nach Enter noch ⌘V. Auf Wunsch wechselt Enter nun zur vorigen App und fügt dort ein. Ein Doppelklick kopiert weiterhin nur."
+          ]
+        },
+        {
+          "title": "Warum Telegram zwei Bilder lieferte",
+          "paragraphs": [
+            "Ich kopierte ein Bild und zog plötzlich zwei Anhänge in den Chat. In der Zwischenablage lagen ein Verweis auf eine temporäre JPG-Datei und das Bild selbst als TIFF. Einige Apps lehnten das Paar ab.",
+            "Die Gruppe zeigt jetzt die Anzahl an. Ich öffne die Karte und ziehe einen Eintrag in den Chat. Für beide nehme ich die ganze Karte."
+          ]
+        },
+        {
+          "title": "Fast identische Vorschaubilder",
+          "paragraphs": [
+            "Bei mehreren Aufnahmen desselben Fensters merke ich mir die Reihenfolge. Früher rückte das benutzte Bild sofort nach oben. Jetzt bleiben Karten der ersten Ansicht standardmäßig bis zum Zurücksetzen an ihrem Platz."
+          ]
+        },
+        {
+          "title": "Ein Modell für zwei Apps",
+          "paragraphs": [
+            "Ein kompatibles Foresight-Modell kann Buffera direkt mitbenutzen. In Version 1.5 kam Gemma 4 12B für den Assistenten hinzu. Suche und Assistent lassen sich getrennt einschalten."
+          ]
+        },
+        {
+          "title": "Beim ersten Start",
+          "paragraphs": [
+            "Schon bei der Einrichtung lässt sich bestimmen, was Enter macht. Wer Buffera bereits nutzt, findet neue Versionen unter Updates in den Einstellungen."
+          ]
+        }
+      ]
+    }
+  },
+  "guides": {
+    "clipboard-history-mac": {
+      "title": "Verlauf der Zwischenablage am Mac öffnen",
+      "description": "Kopiere erst einen Namen und dann eine Adresse. Füge den Namen zuerst ein.",
+      "start": "Buffera muss beim Kopieren laufen. Frühere Kopien vor der Installation lassen sich nicht wiederherstellen.",
+      "end": "Wiederhole das mit der Adresse. Mit ⌘D behältst du häufig genutzte Einträge als Favoriten."
+    },
+    "find-old-copies": {
+      "title": "Kopierten Text von letzter Woche finden",
+      "description": "Du kennst den Namen des Ortes, aber die Adresse fehlt. Suche nach der Zeile davor.",
+      "start": "Drücke ⌘⌥V, gib den Namen ein und grenze den Zeitraum auf letzte Woche ein. Filtere bei Bedarf nach App.",
+      "end": "Prüfe die benachbarte Adresse mit der Leertaste. Gelöschte Einträge bleiben gelöscht."
+    },
+    "screenshot-text": {
+      "title": "Text aus einem Bildschirmfoto kopieren",
+      "description": "Du brauchst die Bestellnummer auf einem Foto einer E-Mail. Normales Einfügen liefert das Bild.",
+      "start": "Kopiere das Bild selbst. Öffne ⌘⌥V, klicke rechts auf die Karte und wähle „Anders kopieren“, dann „Text aus Bild“.",
+      "end": "Füge mit ⌘V in eine Notiz ein und prüfe O und 0. Bei einem Dateipfad öffne zuerst das Bild und kopiere den Inhalt."
+    },
+    "semantic-search": {
+      "title": "Die Zwischenablage nach Bedeutung durchsuchen",
+      "description": "In der Nachricht stand „Fensterplätze und Steckdosen“. Du weißt nur noch, dass man dort arbeiten konnte.",
+      "start": "Kopiere den Satz und suche nach der Indexierung nach „mit Laptop arbeiten“. Nutze mindestens drei Zeichen.",
+      "end": "Vergleiche mit „Steckdosen“. Während der Indexierung können passende Einträge noch fehlen."
+    },
+    "clipboard-mcp": {
+      "title": "Buffera mit Codex oder Claude Code verbinden",
+      "description": "Teste den Zugriff mit einem harmlosen Satz.",
+      "start": "Prüfe vorher den Verlauf. Die Freigabe umfasst alle zugänglichen Einträge. Externe Agenten können Daten in die Cloud senden.",
+      "end": "Kopiere „Café Pause 42“ und lass den Agenten in Buffera danach suchen. Schalte MCP danach aus. Gelesene Texte können im Kontext bleiben."
+    },
+    "local-models": {
+      "title": "Welches lokale Modell brauche ich?",
+      "description": "Ähnliche Sätze finden und Fragen beantworten erfordert unterschiedliche Modelle.",
+      "start": "Für einzelne Karten aktiviere die semantische Suche in den KI-Einstellungen. Für Antworten mit Quellen nutze den Assistenten.",
+      "end": "Prüfe die Antwort am Original. Für genaue Worte oder Text im Bild brauchst du keines der Modelle."
+    },
+    "paste-alternative": {
+      "title": "Buffera als kostenlose Alternative zu Paste",
+      "description": "Probiere vor dem Wechsel drei alltägliche Aufgaben aus.",
+      "start": "Kopiere auf einem Mac mit Apple Silicon und macOS 14 oder neuer einen Link und einen Absatz. Füge sie umgekehrt ein, markiere den Link als Favorit und suche ein Wort aus dem Absatz.",
+      "end": "Teste Tastenkürzel und direktes Einfügen mit Enter. Der Verlauf bleibt auf diesem Mac. Bedenke das, falls du Geräte synchronisieren möchtest."
+    }
+  }
+}

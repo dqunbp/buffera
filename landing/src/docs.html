@@ -34,6 +34,7 @@
   <link rel="stylesheet" href="{{assetPrefix}}docs.css?v={{assetVersion}}">
   <script id="docs-data" type="application/json">{{docsJson}}</script>
   <script src="{{assetPrefix}}docs.js?v={{assetVersion}}" defer></script>
+  <link rel="alternate" type="application/rss+xml" title="Buffera RSS" href="/{{lang}}/rss.xml">
 </head>
 <body class="docs-page">
   {{analytics}}
@@ -53,7 +54,7 @@
     <main id="main" class="docs-main">
       <section id="docs-search-results" class="docs-search-results" hidden aria-label="{{page.docs_search}}"><div class="docs-search-results-head"><p id="docs-search-status" role="status" aria-live="polite"></p><button type="button" id="docs-search-clear">{{page.docs_clear}}</button></div><div id="docs-search-matches"></div></section>
       <div id="docs-page-content">{{docsContent}}</div>
-      <footer class="docs-footer"><span>{{page.docs_footer}}</span><a href="https://github.com/dqunbp/buffera">{{page.docs_source}} ↗</a></footer>
+      <footer class="docs-footer"><a href="/{{lang}}/blog/">{{page.blog_nav}}</a><a href="/{{lang}}/guides/">{{page.guides_nav}}</a><span>{{page.docs_footer}}</span><a href="https://github.com/dqunbp/buffera">{{page.docs_source}} ↗</a></footer>
     </main>
     {{docsToc}}
   </div>

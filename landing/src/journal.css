@@ -1,0 +1,79 @@
+/* Hallmark · shape: Split Studio · genre: editorial · theme: Loom (deal 3/3, seed buffera-mac-clipboard-blog-4aad·nosalt·2026-12-15·r0) · job: listen · draw: 9f956a
+ * hero: Corridor · nav: edge-aligned · footer: letter close · imagery: the product · signature: the café search from the author's story · loom: local book face on Buffera paper
+ * hero-review: in-thread, increased image scale · finish-review: in-thread, checked live routes and mobile headings
+ * axes: light/roman-serif/cool · posture: committed · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: scale, show the original search beside the title */
+/* Hallmark · waive 77 · text index of Buffera articles · each row links a story or guide, without unrelated artwork */
+:root {
+  --ink:#29252f;
+  --paper:#f5f3f8;
+  --white:#fdfcfe;
+  --body:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  --journal-serif: Georgia, "Times New Roman", serif;
+  --journal-link: #633994;
+  --journal-rule: #c9bdd9;
+  --journal-dim: #61596d;
+  --journal-space: clamp(20px,5vw,64px);
+}
+html,body {overflow-x:clip}
+* {box-sizing:border-box}
+body {margin:0;line-height:1.55;background:var(--paper);color:var(--ink);font-family:var(--body)}
+a {color:inherit;text-decoration:none}
+.brand {display:inline-flex;align-items:center;gap:8px;font-size:28px;font-weight:650;letter-spacing:-.055em}
+.brand svg {width:36px;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;fill:none}
+.skip:not(:focus) {position:absolute;clip-path:inset(50%)}
+@media (prefers-reduced-motion:reduce) {html {scroll-behavior:auto}}
+header,main,footer {width:min(calc(100% - 2 * var(--journal-space)),1240px);margin:auto}
+header,nav,footer {display:flex;align-items:center;flex-wrap:wrap;gap:12px 24px}
+header,footer {justify-content:space-between;padding-block:24px}
+header {border-bottom:1px solid var(--journal-rule)}
+nav,footer {font-size:15px}
+a:focus-visible {outline:3px solid var(--journal-link);outline-offset:4px}
+a:hover,a[aria-current] {text-decoration:underline;text-underline-offset:5px;color:var(--journal-link)}
+a:active {opacity:.75}
+h1,h2,h3 {font-family:var(--journal-serif);font-weight:400;line-height:1.08;letter-spacing:-.035em;margin:0;min-width:0;overflow-wrap:break-word;text-wrap:balance}
+h1 {font-size:clamp(38px,5.1vw,72px)}
+h2 {font-size:clamp(30px,3.2vw,44px)}
+h3,.row h2 {font-size:clamp(25px,2.4vw,34px)}
+.lead {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:var(--journal-space);padding-block:var(--journal-space)}
+.lead p {font-size:clamp(18px,1.7vw,22px);color:var(--journal-dim);max-width:46ch}
+img {display:block;width:100%;height:auto}
+.lead img {mix-blend-mode:multiply}
+.read {display:inline-block;background:var(--ink);color:var(--white);padding:12px 24px;border-radius:28px}
+.read:hover {background:var(--journal-link);color:var(--white)}
+@media (max-width:760px) {
+  .lead {grid-template-columns:minmax(0,1fr);padding-top:36px}
+  .lead img {max-width:420px;margin:auto}
+  nav {gap:8px 16px}
+}
+.index {padding-block:clamp(40px,5vw,72px)}
+.index > h2 {margin-bottom:32px}
+.row {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--journal-space);border-top:1px solid var(--journal-rule);padding-block:28px;align-items:baseline}
+.row:first-of-type {border-color:var(--ink)}
+.row p {margin:0;max-width:52ch;color:var(--journal-dim);font-size:17px}
+.row:hover {text-decoration:none}
+.row:hover :is(h2,h3) {text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+article {max-width:708px;margin:auto;padding-block:clamp(40px,6vw,88px);font-size:clamp(18px,1.5vw,20px);line-height:1.65;overflow-wrap:anywhere}
+article h1 {font-size:clamp(36px,5vw,64px)}
+article h2 {margin-block:52px 16px}
+article p {margin-block:16px}
+.intro {font-size:clamp(20px,2vw,25px);line-height:1.45;color:var(--journal-dim);max-width:54ch;margin-block:24px 36px}
+.byline {display:flex;flex-wrap:wrap;gap:8px 24px;padding-bottom:20px;border-bottom:1px solid var(--journal-rule)}
+figcaption,.byline,.caption {font-size:15px;color:var(--journal-dim)}
+article a,footer a {text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--journal-rule)}
+figure {margin:32px auto;max-width:640px}
+figure a {display:block}
+figcaption {margin-top:12px}
+p {text-wrap:pretty}
+.languages a {white-space:nowrap}
+::selection {background:var(--journal-link);color:var(--white)}
+li {padding:4px 0 4px 8px}
+footer {border-top:1px solid var(--journal-rule);padding-block:32px 52px}
+.languages {display:flex;flex-wrap:wrap;gap:12px 20px}
+@media (max-width:760px) {
+  .row {grid-template-columns:minmax(0,1fr);gap:12px}
+  article h2 {margin-top:36px}
+}
+@media (min-width:1100px) {
+  .lead {grid-template-columns:minmax(0,.88fr) minmax(0,1fr);padding-block:80px}
+}

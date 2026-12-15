@@ -1,0 +1,159 @@
+{
+  "ui": {
+    "blog": "Journal",
+    "guides": "Guides",
+    "read": "Read the story",
+    "more": "Keep reading",
+    "source": "Original article",
+    "author": "Tigran Grigoryan",
+    "about": "How I built a clipboard manager for Mac and what early users changed.",
+    "help": "Practical ways to work with text, files and screenshots on a Mac.",
+    "demo": "Screenshots use sample data",
+    "nearby": "The café name, address and menu link on neighboring cards",
+    "setup": "Enter is set to paste into the active app"
+  },
+  "blog": {
+    "building-buffera": {
+      "title": "How I built Buffera for Mac",
+      "description": "You remember the café’s name but need its address. What if you could see what you copied next?",
+      "sections": [
+        {
+          "title": "Five years with Pasta",
+          "paragraphs": [
+            "I used a paid clipboard manager called Pasta for about five years. It did the job, but the same small frustrations kept cropping up. Switching meant paying again and learning new habits, with no guarantee the next app would have the button I wanted.",
+            "Learning a new language and the quirks of macOS for one utility seemed like a lot. Language models finally tipped the balance. I built a working version with Codex and started using it right away. Now my friends and I could find the rough edges in my own app."
+          ]
+        },
+        {
+          "title": "One form, three copies",
+          "paragraphs": [
+            "Take a form asking for a name, phone number and address. I copy all three before switching to the form. In each field I press ⌘⌥V and pick the right clip. I can finish the form without reopening the conversation."
+          ]
+        },
+        {
+          "title": "What came after the café?",
+          "paragraphs": [
+            "In Pasta I could find a familiar name and still spend ages scrolling. Say I copied “Café Pause”, then the address and a menu link. The address has no mention of the café.",
+            "In Buffera I search for “Pause” and click the clock on the card. The clips on either side appear even when they don’t match the query. There’s the address. Small things like that made me want my own tool."
+          ]
+        },
+        {
+          "title": "Whose number is this?",
+          "paragraphs": [
+            "I star the phone number and label it “Oleg, tyres”. Six months later I know who to call. Only the number goes into the form. Labels stay visible even on hidden clips, so keep secrets out of them."
+          ]
+        },
+        {
+          "title": "When a file works better",
+          "paragraphs": [
+            "I like sending long messages as files in Telegram. I used to open an editor, paste, save and attach. Now I open Copy Differently, pick .txt or .md and paste into the chat. The same menu can strip formatting or tidy up JSON.",
+            "Images give me the opposite problem. When a form only accepts uploads, I can open a copied image as a file in its folder and select it there."
+          ]
+        },
+        {
+          "title": "Coming back for seconds",
+          "paragraphs": [
+            "I often return for the next card. By default the window remembers my search and filters for a minute after closing. I can change the delay or reset immediately. History limits cover both size and count. Copying a file stores a reference to the original."
+          ]
+        },
+        {
+          "title": "When all I remember is the idea",
+          "paragraphs": [
+            "Sometimes all I have is a vague memory of a quiet place with power outlets. Semantic search finds related clips. I can also ask the local assistant and follow its answer back to the source. For an address in a screenshot, a simple word search often does the trick.",
+            "Models download separately. History, favorites and word search work without them. Background semantic indexing normally waits for power, but I can search indexed clips on battery."
+          ]
+        },
+        {
+          "title": "What stays on my Mac",
+          "paragraphs": [
+            "Text recognition, semantic search and the built-in assistant run locally. External agents need a separate MCP permission, off by default. An agent may send what it reads to a cloud service.",
+            "Ordinary history is unencrypted. Buffera skips passwords marked confidential by their source by default. Plain text carries no such warning. I can hide a clip manually or enable encrypted storage for marked clips. Content uses AES-256-GCM with a key in macOS Keychain.",
+            "Search, OCR, the assistant and MCP cannot read hidden content. Dates, app names and labels remain visible. I made Buffera free and opened the source so anyone can check my work, suggest a feature or send a fix."
+          ]
+        }
+      ]
+    },
+    "buffera-1-5": {
+      "title": "What changed in Buffera 1.5",
+      "description": "Two requests from CopyQ and Alfred users, a Telegram image and a habit of remembering screenshots by position.",
+      "sections": [
+        {
+          "title": "Can I keep my shortcuts?",
+          "paragraphs": [
+            "Early users brought their own muscle memory. @alabotski wanted the same shortcut as in CopyQ. I added a shortcut recorder so you can use the combination you already know.",
+            "@Khadjimurad kept Alfred for its clipboard history. Buffera used to require ⌘V after Enter. I added optional direct paste. Enter returns focus and pastes into the previous app. A double-click still just copies."
+          ]
+        },
+        {
+          "title": "Why Telegram gave me two images",
+          "paragraphs": [
+            "Once I copied a picture and got two attachments when I dragged it. The clipboard held a temporary JPG reference and the actual image as TIFF. Some apps refused the pair entirely.",
+            "Groups now show a count. I expand the card in history and drag one item into the chat. If I want both, I drag the whole card."
+          ]
+        },
+        {
+          "title": "When every thumbnail looks alike",
+          "paragraphs": [
+            "I remember the order of screenshots of the same window. Moving a used card to the top immediately threw me off. By default, cards on the first screen now stay put until the window resets. I can come back for the next one."
+          ]
+        },
+        {
+          "title": "One model, two apps",
+          "paragraphs": [
+            "If Foresight already has a compatible model, Buffera can use that file without a second download. Version 1.5 added Gemma 4 12B for the assistant. Semantic search and chat have independent switches."
+          ]
+        },
+        {
+          "title": "The first launch",
+          "paragraphs": [
+            "I moved the Enter choice into setup. You can decide how to paste while learning the controls. If Buffera is already installed, look for new versions under Updates in Settings."
+          ]
+        }
+      ]
+    }
+  },
+  "guides": {
+    "clipboard-history-mac": {
+      "title": "How to open clipboard history on Mac",
+      "description": "Copy a name and an address in sequence. Try pasting the name first and saving the address for later.",
+      "start": "Buffera needs to be running when you copy. It cannot reconstruct a history from before installation.",
+      "end": "Repeat for the address. Press ⌘D on a card you need every day to keep it in Favorites."
+    },
+    "find-old-copies": {
+      "title": "Find text you copied last week",
+      "description": "You know the place but forgot the address. Look for the line you copied a minute earlier.",
+      "start": "Press ⌘⌥V, type the name and limit the dates to last week. Narrow by source app if you have many results.",
+      "end": "Press Space to check a nearby address. If history was cleared, search cannot bring deleted entries back."
+    },
+    "screenshot-text": {
+      "title": "Copy text from a screenshot on Mac",
+      "description": "You want the order number from a screenshot of an email. A regular paste gives you the whole image.",
+      "start": "Copy the image itself. Open ⌘⌥V, right-click the card and choose Copy Differently, then Text from Image.",
+      "end": "Paste into a note with ⌘V. Check lookalikes such as O and 0. If you only have a file path, open the screenshot and copy the pixels."
+    },
+    "semantic-search": {
+      "title": "Search your clipboard by meaning",
+      "description": "A message said “window seats and power outlets”. You only remember it was a good place to work.",
+      "start": "Copy that description as a test. Once indexing finishes, try “where to work on my laptop”. Use at least three characters.",
+      "end": "Compare with “outlets” as a literal check. Related clips may take longer to appear while indexing continues."
+    },
+    "clipboard-mcp": {
+      "title": "Connect Buffera to Codex or Claude Code",
+      "description": "Test access with a harmless phrase before asking an agent to work with your history.",
+      "start": "Review ordinary clips first. Permission covers all eligible entries and an external agent may send them to the cloud.",
+      "end": "Copy “Café Pause 42” and ask the agent to find it using Buffera. Disable MCP access after testing. Previously read text can remain in the agent’s context."
+    },
+    "local-models": {
+      "title": "Which local model do I need?",
+      "description": "Finding related phrases and answering questions take different models. Where should you start?",
+      "start": "To find a card, turn on semantic search in AI settings. For an answer with links to clips, enable Ask Buffera.",
+      "end": "Check the answer against its source. For an exact phrase or text in an image you can skip both downloads."
+    },
+    "paste-alternative": {
+      "title": "Buffera as a free Paste alternative for Mac",
+      "description": "Try three everyday tasks before you switch clipboard managers.",
+      "start": "On an Apple silicon Mac with macOS 14 or later, copy a link and a paragraph. Paste them in reverse order, star the link and find the paragraph by a word.",
+      "end": "Try your usual shortcuts and direct paste with Enter. Buffera keeps history on this Mac. Factor that in if you rely on cross-device sync."
+    }
+  }
+}

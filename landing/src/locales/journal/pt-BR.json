@@ -1,0 +1,159 @@
+{
+  "ui": {
+    "blog": "Revista",
+    "guides": "Guias",
+    "read": "Ler o artigo",
+    "more": "Continue lendo",
+    "source": "Artigo original",
+    "author": "Tigran Grigoryan",
+    "about": "Como criei um gerenciador da área de transferência para Mac e o que mudou com os primeiros usuários.",
+    "help": "Dicas para trabalhar com textos, arquivos e capturas de tela no Mac.",
+    "demo": "Capturas com dados de exemplo",
+    "nearby": "Nome do café, endereço e link do cardápio em cartões vizinhos",
+    "setup": "Enter cola diretamente no aplicativo ativo"
+  },
+  "blog": {
+    "building-buffera": {
+      "title": "Como criei o Buffera para Mac",
+      "description": "Você lembra o nome do café, mas precisa do endereço. E se pudesse ver o que copiou depois?",
+      "sections": [
+        {
+          "title": "Cinco anos com o Pasta",
+          "paragraphs": [
+            "Usei o Pasta, um gerenciador pago, por uns cinco anos. As mesmas pequenas dificuldades apareciam todo dia. Trocar de aplicativo significava pagar de novo e reaprender os atalhos sem saber se encontraria o botão que queria.",
+            "Aprender outra linguagem e os detalhes do macOS para fazer um utilitário me desanimava. Com os modelos de linguagem resolvi tentar. Fiz a primeira versão com o Codex e passei a usá-la na hora. Meus amigos me ajudaram a encontrar o que ainda incomodava."
+          ]
+        },
+        {
+          "title": "Um formulário, três cópias",
+          "paragraphs": [
+            "Para preencher nome, telefone e endereço, copio os três antes de abrir o formulário. Em cada campo aperto ⌘⌥V e escolho o item. Assim termino sem voltar à conversa."
+          ]
+        },
+        {
+          "title": "Ao lado do nome do café",
+          "paragraphs": [
+            "No Pasta eu encontrava um nome e ainda precisava rolar o histórico. Imagine que copiei “Café Pausa”, o endereço e o link do cardápio. O nome não aparece no endereço.",
+            "No Buffera busco “Pausa” e clico no relógio do cartão. Vejo o que copiei antes e depois, mesmo sem a palavra buscada. Lá está o endereço. Por detalhes assim eu queria uma ferramenta minha."
+          ]
+        },
+        {
+          "title": "De quem é esse número?",
+          "paragraphs": [
+            "Adiciono o telefone aos favoritos com o rótulo “Oleg, pneus”. Seis meses depois sei para quem ligar. Só o número vai para o formulário. O rótulo continua visível em itens ocultos, então evito segredos nele."
+          ]
+        },
+        {
+          "title": "Quando vale mandar um arquivo",
+          "paragraphs": [
+            "No Telegram prefiro enviar textos longos como arquivos. Antes eu abria um editor, colava, salvava e anexava. Agora escolho .txt ou .md em “Copiar de outra forma” e colo na conversa. Também dá para remover formatação ou organizar JSON.",
+            "Com imagens acontece o contrário. Quando um formulário só aceita arquivos, abro a imagem copiada como arquivo na pasta e a seleciono."
+          ]
+        },
+        {
+          "title": "De volta ao próximo cartão",
+          "paragraphs": [
+            "Costumo voltar logo. A janela mantém a busca e os filtros por um minuto depois de fechada. Posso mudar o prazo ou limpar tudo de imediato. Há limites de tamanho e quantidade. Ao copiar arquivos, fica uma referência ao original."
+          ]
+        },
+        {
+          "title": "Quando só lembro da ideia",
+          "paragraphs": [
+            "Às vezes só lembro de um lugar tranquilo com tomadas. A busca semântica encontra itens relacionados. Também posso perguntar ao assistente local e abrir a fonte pela resposta. Para um endereço numa captura, a busca por palavras costuma bastar.",
+            "Os modelos são baixados separadamente. Histórico, favoritos e busca comum funcionam sem eles. A indexação semântica normalmente espera a conexão à energia. Na bateria posso consultar o que já foi indexado."
+          ]
+        },
+        {
+          "title": "O que fica no Mac",
+          "paragraphs": [
+            "Reconhecimento de texto, busca semântica e assistente integrado rodam localmente. Agentes externos precisam de permissão MCP, desativada por padrão. Um agente pode enviar dados lidos para a nuvem.",
+            "O histórico comum não é criptografado. Por padrão, o Buffera ignora senhas marcadas como confidenciais pelo app de origem. Texto simples não traz essa marca. Posso ocultar um item ou ativar o armazenamento criptografado dos itens marcados. A chave AES-256-GCM fica nas Chaves do macOS.",
+            "Busca, OCR, assistente e MCP não acessam conteúdo oculto. Data, aplicativo e rótulo ficam visíveis. Deixei o Buffera gratuito e abri o código para qualquer pessoa conferir, sugerir ou contribuir."
+          ]
+        }
+      ]
+    },
+    "buffera-1-5": {
+      "title": "O que mudou no Buffera 1.5",
+      "description": "Dois pedidos vindos do CopyQ e do Alfred, uma imagem do Telegram e o hábito de lembrar as capturas pela posição.",
+      "sections": [
+        {
+          "title": "Posso manter meus atalhos?",
+          "paragraphs": [
+            "Os primeiros usuários já tinham seus hábitos. @alabotski queria abrir o histórico como no CopyQ. Adicionei a opção de gravar a combinação habitual.",
+            "@Khadjimurad mantinha o Alfred pelo histórico. No Buffera era preciso usar ⌘V depois de Enter. Com a colagem direta ativada, Enter devolve o foco ao aplicativo anterior e cola o item. O clique duplo só copia."
+          ]
+        },
+        {
+          "title": "Duas imagens no Telegram",
+          "paragraphs": [
+            "Uma vez copiei uma foto e arrastei dois anexos para o chat. Havia uma referência a um JPG temporário e a imagem em TIFF. Alguns aplicativos recusavam o par.",
+            "Agora o grupo mostra a quantidade. Abro o cartão e arrasto um item para a conversa. Para levar os dois, arrasto o cartão inteiro."
+          ]
+        },
+        {
+          "title": "Miniaturas quase iguais",
+          "paragraphs": [
+            "Decoro a ordem das capturas da mesma janela. O cartão usado subia imediatamente e eu me perdia. Por padrão, os cartões da primeira tela agora ficam no lugar até a janela ser redefinida."
+          ]
+        },
+        {
+          "title": "Um modelo para dois aplicativos",
+          "paragraphs": [
+            "Se o Foresight já tem um modelo compatível, o Buffera usa o mesmo arquivo. A versão 1.5 trouxe Gemma 4 12B para o assistente. Busca semântica e assistente são independentes."
+          ]
+        },
+        {
+          "title": "Na primeira abertura",
+          "paragraphs": [
+            "Incluí a escolha da ação de Enter durante a configuração inicial. Quem já usa o Buffera encontra as novas versões na seção de atualizações dos ajustes."
+          ]
+        }
+      ]
+    }
+  },
+  "guides": {
+    "clipboard-history-mac": {
+      "title": "Abrir o histórico da área de transferência no Mac",
+      "description": "Copie um nome e depois um endereço. Tente colar o nome primeiro.",
+      "start": "O Buffera precisa estar em execução ao copiar. Ele não recupera o histórico anterior à instalação.",
+      "end": "Repita com o endereço. Use ⌘D para favoritar o que usa todo dia."
+    },
+    "find-old-copies": {
+      "title": "Encontrar texto copiado na semana passada",
+      "description": "Você lembra o nome do lugar, mas esqueceu o endereço. Procure a cópia anterior.",
+      "start": "Aperte ⌘⌥V, digite o nome e limite as datas à semana passada. Filtre por aplicativo se necessário.",
+      "end": "Confira o endereço próximo com a barra de espaço. A busca não recupera itens excluídos."
+    },
+    "screenshot-text": {
+      "title": "Copiar texto de uma captura no Mac",
+      "description": "Você precisa do número do pedido na captura de um e-mail. A colagem comum traz a imagem inteira.",
+      "start": "Copie a imagem, abra ⌘⌥V e clique com o botão direito no cartão. Escolha “Copiar de outra forma” e depois “Texto da imagem”.",
+      "end": "Cole numa nota com ⌘V e confira O e 0. Se houver apenas um caminho, abra a captura e copie a imagem."
+    },
+    "semantic-search": {
+      "title": "Buscar por significado na área de transferência",
+      "description": "A mensagem dizia “mesas na janela e tomadas”. Você só lembra que dava para trabalhar lá.",
+      "start": "Copie a frase. Após a indexação, tente “onde trabalhar com notebook”. Use pelo menos três caracteres.",
+      "end": "Compare com “tomadas”. Alguns resultados podem faltar enquanto o índice fica pronto."
+    },
+    "clipboard-mcp": {
+      "title": "Conectar o Buffera ao Codex ou Claude Code",
+      "description": "Teste o acesso com uma frase inofensiva.",
+      "start": "Revise o histórico. A permissão cobre todos os itens acessíveis e o agente pode enviar dados à nuvem.",
+      "end": "Copie “Café Pausa 42” e peça para o agente buscar no Buffera. Depois desative o MCP. O texto lido pode ficar no contexto do agente."
+    },
+    "local-models": {
+      "title": "Qual modelo local escolher?",
+      "description": "Encontrar frases e responder perguntas são tarefas de modelos diferentes.",
+      "start": "Para achar um cartão, ative a busca semântica nos ajustes de IA. Para uma resposta com fontes, ative o assistente.",
+      "end": "Confira a resposta na fonte. Para palavras exatas ou texto em imagens, dispense os dois downloads."
+    },
+    "paste-alternative": {
+      "title": "Buffera como alternativa gratuita ao Paste para Mac",
+      "description": "Teste três tarefas antes de trocar de gerenciador.",
+      "start": "Em um Mac com Apple Silicon e macOS 14 ou posterior, copie um link e um parágrafo. Cole na ordem inversa, favorite o link e encontre o parágrafo por uma palavra.",
+      "end": "Teste atalhos e colagem com Enter. O histórico fica neste Mac. Considere isso se depende de sincronização entre aparelhos."
+    }
+  }
+}
