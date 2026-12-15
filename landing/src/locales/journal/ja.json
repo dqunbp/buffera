@@ -2,6 +2,10 @@
   "ui": {
     "blog": "開発日誌",
     "guides": "使い方ガイド",
+    "like": "いいね",
+    "limitReached": "「いいね」の上限に達しました",
+    "retry": "再試行",
+    "resetLikes": "自分のいいねをリセット",
     "read": "記事を読む",
     "more": "あわせて読む",
     "source": "元の記事",

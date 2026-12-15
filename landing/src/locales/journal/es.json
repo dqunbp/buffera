@@ -2,6 +2,10 @@
   "ui": {
     "blog": "Revista",
     "guides": "Guías",
+    "like": "Me gusta",
+    "limitReached": "Límite de «Me gusta» alcanzado",
+    "retry": "Reintentar",
+    "resetLikes": "Restablecer mis Me gusta",
     "read": "Leer el artículo",
     "more": "Sigue leyendo",
     "source": "Artículo original",

@@ -2462,3 +2462,30 @@ details p {
 @media(max-width:520px) {
   .header nav a[href="#try"] { display:none; }
 }
+
+.site-controls { display:flex; align-items:center; gap:12px; }
+.site-sound {
+  width:44px;
+  height:44px;
+  flex:none;
+  border:1px solid var(--glass-edge);
+  background:var(--glass);
+  box-shadow:var(--glass-shadow);
+  border-radius:50%;
+}
+.site-sound svg { margin:auto; }
+.site-sound:hover { background:#e5dcf1; }
+.site-sound[aria-pressed="true"] .silent,.site-sound[aria-pressed="false"] .waves { display:none; }
+@media(max-width:1160px) {
+  .header { gap:12px; }
+  .header nav { gap:16px; padding-inline:16px; }
+  .site-controls { gap:8px; }
+}
+@media(max-width:980px) {
+  .site-controls .button { display:none; }
+}
+@media(max-width:680px) {
+  .header { position:relative; height:auto; flex-direction:column; gap:12px; padding-block:16px; }
+  .site-controls { position:absolute; right:0; top:12px; }
+  .header nav { font-size:12px; gap:12px; flex-wrap:wrap; justify-content:center; }
+}

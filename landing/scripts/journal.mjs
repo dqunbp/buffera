@@ -86,7 +86,7 @@ ${items.join('\n')}
 </channel></rss>\n`;
 }
 
-function illustration(lang, key, alt, hero = false) {
+function illustration(lang, key, alt) {
   if (!['ru', 'en'].includes(lang) && !['02-nearby', '09-setup'].includes(key)) return '';
   const src = `/journal/${lang}/${key}.webp`;
   const [width, height] = {
@@ -94,8 +94,52 @@ function illustration(lang, key, alt, hero = false) {
     '04-copy-as-file': [1280, 970], '05-image-file': [1280, 940], '06-history-settings': [1960, 1450],
     '07-assistant': [1520, 1100], '08-hidden-password': [1280, 850], '09-setup': [1360, 1400],
   }[key];
-  const image = `<img width="${width}" height="${height}" src="${src}" alt="${e(alt)}" ${hero ? 'fetchpriority="high"' : 'loading="lazy"'}>`;
-  return hero ? image : `<figure><a href="${src}">${image}</a><figcaption>${e(alt)}</figcaption></figure>`;
+  const image = `<img width="${width}" height="${height}" src="${src}" alt="${e(alt)}" loading="lazy">`;
+  return `<figure><a href="${src}">${image}</a><figcaption>${e(alt)}</figcaption></figure>`;
+}
+
+function cover(slug, priority = false) {
+  if (!['building-buffera', 'buffera-1-5', 'semantic-search'].includes(slug)) return '';
+  return `<div class="cover"><img src="/covers/${slug}.webp" alt="" ${priority ? 'fetchpriority="high"' : 'loading="lazy"'}></div>`;
+}
+
+function reactions(slug, ui) {
+  return `<div class="reactions" data-post="${e(slug)}" hidden>
+    <div class="reaction-controls">
+      <button type="button" class="like" aria-label="${e(ui.like)}" aria-describedby="score"
+        data-limit-reached="${e(ui.limitReached)}" data-retry="${e(ui.retry)}">
+        <svg width="64" height="58" viewBox="0 0 64 58" aria-hidden="true">
+          <defs>
+            <path id="heart" d="M32 54C25 54 3 35 3 20C3 3 22 -2 32 11C42 -2 61 3 61 20C61 35 39 54 32 54Z"/>
+            <linearGradient id="shell" x2=".25" y2="1">
+              <stop stop-color="#efe2ff"/><stop offset=".55" stop-color="#c9a4fa"/><stop offset="1" stop-color="#9760d4"/>
+            </linearGradient>
+            <linearGradient id="berry" x2=".25" y2="1">
+              <stop stop-color="#ff4769"/><stop offset=".58" stop-color="#ff224e"/><stop offset="1" stop-color="#df0854"/>
+            </linearGradient>
+            <clipPath id="heart-mask"><use href="#heart"/></clipPath>
+          </defs>
+          <use href="#heart" fill="url(#shell)"/>
+          <g clip-path="url(#heart-mask)">
+            <path class="juice" fill="url(#berry)" d="M0 3 Q16 -2 32 3T64 3V64H0Z"/>
+          </g>
+          <path d="M10 18Q12 10 20 10M43 10L46 10" stroke="white" opacity=".76" stroke-width="4" stroke-linecap="round" fill="none"/>
+          <g class="face" fill="#382044">
+            <g class="eyes"><ellipse cx="21" cy="25" rx="2.5" ry="3.4"/><ellipse cx="43" cy="25" rx="2.5" ry="3.4"/></g>
+            <path class="happy" d="M17 26q4 -7 8 0m14 0q4 -7 8 0" fill="none" stroke="#382044" stroke-width="3" stroke-linecap="round"/>
+            <path d="M26 31Q32 35 38 31Q32 45 26 31"/>
+            <path d="M16 31h3m26 0h3" stroke="#ffb9c9" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </svg>
+        <span class="like-tally">
+          <span id="score" role="status"></span>
+          <span class="like-delta" aria-hidden="true">+1</span>
+          <span class="like-limit" aria-hidden="true">MAX</span>
+        </span>
+      </button>
+      <button type="button" class="like-reset" hidden title="${e(ui.resetLikes)}" aria-label="${e(ui.resetLikes)}">↺</button>
+    </div>
+  </div>`;
 }
 
 function story(post, lang, ui) {
@@ -112,11 +156,17 @@ function story(post, lang, ui) {
   const date = new Intl.DateTimeFormat(lang, { dateStyle: 'long', timeZone: 'UTC' }).format(new Date(published));
   const credit = post.doc ? `<a href="${post.doc.path}">${e(post.doc.title)}</a>` :
     `<a href="https://habr.com/ru/articles/${originals[post.slug]}/" hreflang="ru">${e(ui.source)} (Habr)</a>`;
-  return `<article><h1>${e(post.title)}</h1>
-    <p class="intro">${e(post.description)}</p>
-    <div class="byline"><a href="${post.doc ? '/' + lang + '/' : 'https://github.com/dqunbp'}">${post.doc ? 'Buffera' : e(ui.author)}</a><time datetime="${published}">${date}</time>${credit}</div>
-    ${content.join('\n')}
-    ${post.doc ? '' : `<p class="caption">${e(ui.demo)}</p>`}
+  const artwork = cover(post.slug, true);
+  return `<article>
+    <div class="${artwork ? 'lead' : 'article-heading'}"><div>
+      <h1>${e(post.title)}</h1>
+      <p class="intro">${e(post.description)}</p>
+      <div class="byline"><a href="${post.doc ? '/' + lang + '/' : 'https://github.com/dqunbp'}">${post.doc ? 'Buffera' : e(ui.author)}</a><time datetime="${published}">${date}</time>${credit}</div>
+    </div>${artwork}</div>
+    ${reactions(post.slug, ui)}
+    <div class="prose" id="like">${content.join('\n')}
+      ${post.doc ? '' : `<p class="caption">${e(ui.demo)}</p>`}
+    </div>
   </article>`;
 }
 
@@ -134,6 +184,9 @@ export function renderJournal(template, journal, locale, docs, lang, route, vers
   const posts = all.filter(item => item.kind === 'blog' && item !== first);
   const update = all.find(item => item.slug === 'buffera-1-5');
   const guides = all.filter(item => item.kind === 'guides');
+  const search = guides.find(item => item.slug === 'semantic-search');
+  const remaining = guides.filter(item => item !== search);
+  const arrow = '<span aria-hidden="true">→</span>';
   let content;
   if (post) {
     const related = post.doc ? [post.slug === 'paste-alternative' ? update : first] : [post === first ? update : first];
@@ -142,13 +195,18 @@ export function renderJournal(template, journal, locale, docs, lang, route, vers
     related.unshift(guide);
     content = story(post, lang, ui) + `<section class="index"><h2>${e(ui.more)}</h2>${list(related)}</section>`;
   } else if (kind === 'blog') {
-    content = `<section class="lead"><div><h1>${e(first.title)}</h1><p>${e(first.description)}</p>
-      <a class="read" href="${home}${first.route}">${e(ui.read)}</a></div>
-      ${illustration(lang, '02-nearby', ui.nearby, true)}</section>
-      <section class="index"><h2>${e(ui.blog)}</h2>${list(posts)}</section>
-      <section class="index"><h2><a href="${home}guides/">${e(ui.guides)}</a></h2>${list(guides)}</section>`;
+    const highlights = [update, search].map(item => `<a class="highlight" href="${home}${item.route}">
+      ${cover(item.slug)}<h3>${e(item.title)}</h3><p>${e(item.description)}</p></a>`).join('');
+    content = `<section class="lead"><div><h1>${e(first.title)}</h1><p class="intro">${e(first.description)}</p>
+      <a class="button button-dark" href="${home}${first.route}">${e(ui.read)} ${arrow}</a></div>
+      ${cover(first.slug, true)}</section>
+      <section class="index"><h2>${e(ui.more)}</h2><div class="highlights">${highlights}</div>${list(posts.filter(item => item !== update))}</section>
+      <section class="index"><h2><a href="${home}guides/">${e(ui.guides)} ${arrow}</a></h2>${list(remaining)}</section>`;
   } else {
-    content = `<section class="index"><h1>${e(title)}</h1><p class="intro">${e(description)}</p>${list(guides)}</section>`;
+    content = `<section class="lead"><div><h1>${e(title)}</h1><p class="intro">${e(description)}</p>
+      <a class="text-link" href="${home}${search.route}">${e(search.title)} ${arrow}</a></div>
+      ${cover(search.slug, true)}</section>
+      <div class="index">${list(remaining)}</div>`;
   }
   const page = { ...locale.page, html_content: description, html_content_2: title.includes('Buffera') ? title : `${title} | Buffera`, html_content_3: description };
   return renderPage(template, { ...locale, page }, lang, version, {
@@ -158,6 +216,7 @@ export function renderJournal(template, journal, locale, docs, lang, route, vers
     } : { '@type': 'CollectionPage' },
     fragments: {
       content,
+      reactionScript: post && !isRoot ? `<script type="module" src="/likes.js?v=${e(version)}"></script>` : '',
       ogType: post ? 'article' : 'website',
       journalNav: ['blog', 'guides'].map(k => `<a href="${home}${k}/"${kind === k ? ' aria-current="location"' : ''}>${e(ui[k])}</a>`).join(''),
       languageLinks: languages.map(l => `<a lang="${l}" hreflang="${l}" href="/${l}/${route}"${l === lang ? ' aria-current="page"' : ''}>${names[l]}</a>`).join(''),

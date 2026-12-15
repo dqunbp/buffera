@@ -2,6 +2,10 @@
   "ui": {
     "blog": "Revista",
     "guides": "Guias",
+    "like": "Curtir este artigo",
+    "limitReached": "Limite de curtidas atingido",
+    "retry": "Tentar de novo",
+    "resetLikes": "Redefinir minhas curtidas",
     "read": "Ler o artigo",
     "more": "Continue lendo",
     "source": "Artigo original",

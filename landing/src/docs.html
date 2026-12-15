@@ -35,6 +35,7 @@
   <script id="docs-data" type="application/json">{{docsJson}}</script>
   <script src="{{assetPrefix}}docs.js?v={{assetVersion}}" defer></script>
   <link rel="alternate" type="application/rss+xml" title="Buffera RSS" href="/{{lang}}/rss.xml">
+  <script type="module" src="/sound.js?v={{assetVersion}}"></script>
 </head>
 <body class="docs-page">
   {{analytics}}
@@ -42,7 +43,7 @@
   <header class="docs-header">
     <a class="brand" href="{{homeUrl}}" aria-label="{{page.brand_aria_label}}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 6C1 26 15 34 20 17C25 34 39 26 33 6"/></svg><span>buffera</span></a>
     <a class="docs-header-title" href="{{docsUrl}}">{{page.docs_title}}</a>
-    <div class="docs-header-actions"><a class="docs-back" href="{{homeUrl}}">{{page.docs_home}}</a><a class="button button-small button-dark docs-download" href="https://github.com/dqunbp/buffera/releases/latest/download/Buffera-macOS-arm64.dmg">{{page.docs_download}} <span aria-hidden="true">↗</span></a></div>
+    <div class="docs-header-actions">{{soundButton}}<a class="docs-back" href="{{homeUrl}}">{{page.docs_home}}</a><a class="button button-small button-dark docs-download" href="https://github.com/dqunbp/buffera/releases/latest/download/Buffera-macOS-arm64.dmg">{{page.docs_download}} <span aria-hidden="true">↗</span></a></div>
   </header>
   <div class="docs-layout {{docsLayout}}">
     <aside class="docs-sidebar">

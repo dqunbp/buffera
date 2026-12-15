@@ -13,7 +13,7 @@ const docs = await loadDocs();
 const docsTemplate = await readFile(new URL('docs.html', source), 'utf8');
 const journal = await loadJournal(docs);
 const journalTemplate = await readFile(new URL('journal.html', source), 'utf8');
-const files = ['journal.css', 'styles.css', 'app.js', 'docs.css', 'docs.js', 'favicon.svg', 'brand-pattern.svg', 'openai-mark.svg', ...languages.map(lang => `demo-${lang}.svg`), 'app-notes.png', 'app-safari.png', 'app-screenshot.png', 'app-terminal.png'];
+const files = ['journal.css', 'likes.js', 'sound.js', 'styles.css', 'app.js', 'docs.css', 'docs.js', 'favicon.svg', 'brand-pattern.svg', 'openai-mark.svg', ...languages.map(lang => `demo-${lang}.svg`), 'app-notes.png', 'app-safari.png', 'app-screenshot.png', 'app-terminal.png'];
 const assetContents = await Promise.all(files.map(file => readFile(new URL(file, source))));
 const assetVersion = createHash('sha256').update(Buffer.concat(assetContents)).digest('hex').slice(0, 12);
 
@@ -53,6 +53,7 @@ await Promise.all(pages.map(({ path, html }) => writeFile(new URL(path, output),
 for (const [name, content] of Object.entries(discoveryFiles(pages, docs, journal))) {
   await writeFile(new URL(name, output), content);
 }
+await cp(new URL('covers/', source), new URL('covers/', output), { recursive: true });
 await cp(new URL('journal/', source), new URL('journal/', output), { recursive: true });
 await writeFile(new URL('rss.xml', output), feed(journal.en, 'en'));
 console.log(`Built Buffera landing and documentation: ${pages.length} localized pages, automatic language routes and OG cards`);

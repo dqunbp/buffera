@@ -35,6 +35,7 @@
   <script id="locale-data" type="application/json">{{runtimeJson}}</script>
   <script src="{{assetPrefix}}app.js?v={{assetVersion}}" defer></script>
   <link rel="alternate" type="application/rss+xml" title="Buffera RSS" href="/{{lang}}/rss.xml">
+  <script type="module" src="/sound.js?v={{assetVersion}}"></script>
 </head>
 <body>
   {{analytics}}
@@ -42,7 +43,7 @@
   <header class="header wrap">
     <a class="brand" href="#" aria-label="{{page.brand_aria_label}}"><svg viewBox="0 0 40 32" aria-hidden="true"><path d="M7 6C1 26 15 34 20 17C25 34 39 26 33 6"/></svg><span>buffera</span></a>
     <nav aria-label="{{page.header_aria_label}}"><a href="#try">{{page.header_text}}</a><a href="#features">{{page.header_text_2}}</a><a href="#privacy">{{page.header_text_3}}</a><a class="nav-journal" href="/{{lang}}/blog/">{{page.blog_nav}}</a><a class="nav-docs" href="{{docsUrl}}">{{page.docs_nav}}</a></nav>
-    <a class="button button-small button-outline" href="#install">{{page.button_text}} <span aria-hidden="true">↗</span></a>
+    <div class="site-controls">{{soundButton}}<a class="button button-small button-outline" href="#install">{{page.button_text}} <span aria-hidden="true">↗</span></a></div>
   </header>
   <main id="main">
     <section class="hero wrap" aria-labelledby="hero-title">

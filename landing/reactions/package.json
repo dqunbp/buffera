@@ -1,0 +1,16 @@
+{
+  "name": "buffera-reactions",
+  "private": true,
+  "type": "module",
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "2.0.3",
+    "cf": "1.1.0",
+    "miniflare": "5.20261208.1",
+    "vite": "8.4.3"
+  },
+  "scripts": {
+    "dev": "node preview.js",
+    "test": "node --test worker.test.js",
+    "build": "cf build"
+  }
+}

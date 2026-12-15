@@ -12,6 +12,9 @@ const render = (lang, id = '', options) => renderDocs(template, locales[lang], d
 test('guides have complete localized content, stable anchors and route-specific metadata', () => {
   for (const lang of languages) for (const id of ['', ...docs[lang].articles.map(a => a.id)]) {
     const html = render(lang, id);
+    assert.match(html, /<header\b[^>]*>[\s\S]*?<button type="button" class="site-sound"[\s\S]*?<\/header>/);
+    assert.equal(html.match(/class="site-sound"/g).length, 1);
+    assert.ok(html.includes('src="/sound.js?v='));
     const route = `docs/${id ? `${id}/` : ''}`;
     assert.ok(html.includes(`<link rel="canonical" href="${siteOrigin}/${lang}/${route}">`));
     for (const other of languages) assert.ok(html.includes(`hreflang="${other}" href="${siteOrigin}/${other}/${route}"`));
